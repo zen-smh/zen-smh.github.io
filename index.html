@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEN — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --win-bg:#dcdccc;
+  --win-border:#2a2a2a;
+  --win-title-bg:#1a1a3a;
+  --win-title-text:#aaccff;
+  --body-bg:#888878;
+  --ps-light:#e8e8d8;
+  --ps-blue:#0070cc;
+  --ps-red:#cc2200;
+  --ps-yellow:#ccaa00;
+  --ps-green:#007700;
+  --ps-mid:#6a6a6a;
+  --text-dark:#1a1a1a;
+  --text-mid:#3a3a3a;
+}
+body{
+  background:var(--body-bg);
+  font-family:'Space Grotesk',sans-serif;
+  min-height:100vh;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.04) 3px,rgba(0,0,0,0.04) 4px);
+}
+.screen{max-width:700px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;}
+.window{background:var(--win-bg);border:3px solid var(--win-border);box-shadow:4px 4px 0 rgba(0,0,0,0.55);}
+.titlebar{background:linear-gradient(90deg,#1a1a3a,#2a2a5a,#1a1a3a);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--win-border);}
+.titlebar-text{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--win-title-text);letter-spacing:1px;}
+.titlebar-btns{display:flex;gap:6px;}
+.tbtn{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,0.35);}
+.tb-r{background:#cc4444;}.tb-y{background:#ddaa22;}.tb-g{background:#44aa44;}
+
+/* HERO */
+.hero-body{padding:22px 20px;}
+.ps-dots{display:flex;gap:8px;margin-bottom:16px;}
+.pd{width:22px;height:22px;border-radius:50%;border:3px solid var(--win-border);}
+.pd-b{background:var(--ps-blue);}.pd-r{background:var(--ps-red);}.pd-y{background:var(--ps-yellow);}.pd-g{background:var(--ps-green);}
+.fullname{font-family:'Press Start 2P',monospace;font-size:clamp(10px,3vw,14px);color:var(--text-dark);letter-spacing:1px;line-height:2;margin-bottom:4px;}
+.zenname{font-family:'VT323',monospace;font-size:clamp(90px,24vw,130px);color:var(--win-border);line-height:0.85;text-shadow:3px 3px 0 var(--ps-blue);}
+.hero-role{font-family:'Press Start 2P',monospace;font-size:clamp(8px,2.2vw,10px);color:var(--ps-blue);margin-top:12px;line-height:2.4;}
+.hero-loc{font-family:'Press Start 2P',monospace;font-size:clamp(8px,2.2vw,10px);color:var(--ps-red);margin-top:10px;}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.hlink{font-family:'Press Start 2P',monospace;font-size:8px;padding:10px 16px;text-decoration:none;border:2px solid var(--win-border);background:var(--ps-light);color:var(--text-dark);transition:all 0.1s;display:block;}
+.hlink:hover{background:var(--win-border);color:var(--win-bg);}
+
+/* NAV */
+.nav-body{padding:10px;display:flex;flex-direction:column;gap:6px;}
+.nav-btn{background:var(--ps-light);border:2px solid var(--win-border);padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all 0.12s;}
+.nav-btn:hover,.nav-btn.active{background:var(--win-border);}
+.nav-btn:hover .nlabel,.nav-btn.active .nlabel{color:var(--win-bg);}
+.nav-btn:hover .nsub,.nav-btn.active .nsub{color:#aaaacc;}
+.nav-btn:hover .narr,.nav-btn.active .narr{color:var(--win-bg);}
+.nico{font-size:24px;width:32px;text-align:center;}
+.nlabel{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--text-dark);letter-spacing:1px;}
+.nsub{font-size:13px;color:var(--ps-mid);margin-top:4px;}
+.narr{margin-left:auto;font-family:'Press Start 2P',monospace;font-size:12px;color:var(--ps-mid);}
+
+/* CONTENT */
+.content-body{padding:18px;}
+.panel{display:none;}
+.panel.active{display:block;animation:fi 0.25s ease;}
+
+/* ABOUT */
+.about-text{font-size:15px;color:var(--text-dark);line-height:1.9;margin-bottom:14px;}
+
+/* SKILLS - TETRIS BLOCKS */
+.tetris-board{display:flex;flex-direction:column;gap:6px;}
+.tpiece{
+  border:3px solid rgba(0,0,0,0.35);
+  border-right-color:rgba(255,255,255,0.15);
+  border-bottom-color:rgba(0,0,0,0.5);
+  padding:16px 18px;
+  position:relative;
+  box-shadow:inset 2px 2px 0 rgba(255,255,255,0.2), inset -2px -2px 0 rgba(0,0,0,0.25);
+  transition:transform 0.1s;
+  cursor:default;
+}
+.tpiece:hover{transform:translateX(4px);}
+.tpiece-name{
+  font-family:'Press Start 2P',monospace;
+  font-size:10px;
+  color:#fff;
+  letter-spacing:1px;
+  text-shadow:1px 1px 0 rgba(0,0,0,0.5);
+  margin-bottom:8px;
+}
+.tpiece-tags{
+  font-size:13px;
+  color:rgba(255,255,255,0.85);
+  letter-spacing:0.3px;
+}
+
+/* PROJECTS */
+.proj-card{background:var(--ps-light);border:2px solid var(--win-border);padding:16px;margin-bottom:12px;text-decoration:none;display:block;color:inherit;transition:all 0.12s;}
+.proj-card:hover{background:var(--win-border);}
+.proj-card:hover .ptitle,.proj-card:hover .pdesc,.proj-card:hover .pstat{color:var(--win-bg);}
+.proj-card:hover .ptag{background:var(--win-bg);color:var(--win-border);}
+.pnum{font-family:'VT323',monospace;font-size:54px;color:var(--ps-mid);line-height:1;}
+.ptitle{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--text-dark);margin:6px 0 8px;line-height:1.8;}
+.pstat{font-family:'VT323',monospace;font-size:36px;color:var(--ps-red);line-height:1;margin-bottom:8px;}
+.pdesc{font-size:15px;color:var(--text-mid);line-height:1.7;margin-bottom:12px;}
+.ptags{display:flex;flex-wrap:wrap;gap:5px;}
+.ptag{font-family:'Press Start 2P',monospace;font-size:7px;padding:5px 9px;background:var(--win-border);color:var(--win-bg);}
+
+/* EXPERIENCE */
+.exp-card{background:var(--ps-light);border:2px solid var(--win-border);border-left:6px solid var(--ps-blue);padding:16px;margin-bottom:12px;}
+.etitle{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--text-dark);line-height:1.9;margin-bottom:8px;}
+.eco{font-family:'VT323',monospace;font-size:32px;color:var(--ps-blue);line-height:1;margin-bottom:4px;}
+.edate{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--ps-red);margin-bottom:12px;}
+.elist{list-style:none;}
+.elist li{font-size:15px;color:var(--text-mid);line-height:1.7;padding:4px 0 4px 20px;position:relative;}
+.elist li::before{content:'▶';position:absolute;left:0;top:6px;font-size:9px;color:var(--ps-blue);}
+
+/* CONTACT */
+.contact-list{display:flex;flex-direction:column;gap:8px;}
+.crow{background:var(--ps-light);border:2px solid var(--win-border);padding:14px 16px;display:flex;align-items:center;gap:16px;text-decoration:none;transition:all 0.12s;}
+.crow:hover{background:var(--win-border);}
+.crow:hover .clabel,.crow:hover .cval{color:var(--win-bg);}
+.cico{font-size:24px;width:32px;text-align:center;}
+.clabel{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--ps-mid);letter-spacing:1px;margin-bottom:4px;}
+.cval{font-size:15px;color:var(--text-dark);font-weight:500;}
+
+/* STATUS */
+.statusbar{background:var(--win-title-bg);border:3px solid var(--win-border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.stxt{font-family:'Press Start 2P',monospace;font-size:8px;color:#aaaacc;}
+.sping{font-family:'Press Start 2P',monospace;font-size:8px;color:#44ff44;animation:bl 1s step-end infinite;}
+
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- HERO -->
+  <div class="window">
+    <div class="titlebar">
+      <span class="titlebar-text">PLAYER_PROFILE.EXE</span>
+      <div class="titlebar-btns"><div class="tbtn tb-r"></div><div class="tbtn tb-y"></div><div class="tbtn tb-g"></div></div>
+    </div>
+    <div class="hero-body">
+      <div class="ps-dots"><div class="pd pd-b"></div><div class="pd pd-r"></div><div class="pd pd-y"></div><div class="pd pd-g"></div></div>
+      <div class="fullname">SAN MYINT HLAING</div>
+      <div class="zenname">ZEN</div>
+      <div class="hero-role">DATA ANALYST · DATA ENGINEERING<br>AI WORKFLOW SPECIALIST</div>
+      <div class="hero-loc">📍 BANGKOK, THAILAND → NEW ZEALAND</div>
+      <div class="hero-links">
+        <a class="hlink" href="https://github.com/zen-smh/data-analytics-portfolio" target="_blank">[ GITHUB ]</a>
+        <a class="hlink" href="mailto:smh.zantury1827@gmail.com">[ EMAIL ]</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="window">
+    <div class="titlebar">
+      <span class="titlebar-text">MENU.SYS</span>
+      <div class="titlebar-btns"><div class="tbtn tb-r"></div><div class="tbtn tb-y"></div><div class="tbtn tb-g"></div></div>
+    </div>
+    <div class="nav-body">
+      <div class="nav-btn active" onclick="sw('about',this)"><span class="nico">👾</span><div><div class="nlabel">ABOUT</div><div class="nsub">Profile and background</div></div><span class="narr">▶</span></div>
+      <div class="nav-btn" onclick="sw('skills',this)"><span class="nico">⚡</span><div><div class="nlabel">SKILLS</div><div class="nsub">Tech stack and proficiency</div></div><span class="narr">▶</span></div>
+      <div class="nav-btn" onclick="sw('projects',this)"><span class="nico">🗂️</span><div><div class="nlabel">PROJECTS</div><div class="nsub">Portfolio work</div></div><span class="narr">▶</span></div>
+      <div class="nav-btn" onclick="sw('experience',this)"><span class="nico">🏢</span><div><div class="nlabel">EXPERIENCE</div><div class="nsub">Work history</div></div><span class="narr">▶</span></div>
+      <div class="nav-btn" onclick="sw('contact',this)"><span class="nico">📡</span><div><div class="nlabel">CONTACT</div><div class="nsub">Get in touch</div></div><span class="narr">▶</span></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="window">
+    <div class="titlebar">
+      <span class="titlebar-text" id="ctitle">ABOUT.TXT</span>
+      <div class="titlebar-btns"><div class="tbtn tb-r"></div><div class="tbtn tb-y"></div><div class="tbtn tb-g"></div></div>
+    </div>
+    <div class="content-body">
+
+      <!-- ABOUT -->
+      <div class="panel active" id="panel-about">
+        <p class="about-text">I am San Myint Hlaing, a Computer Science graduate specialising in Data Engineering, based in Bangkok and actively relocating to New Zealand to build my long-term career there.</p>
+        <p class="about-text">I build data solutions that give teams real visibility and help them make better decisions faster. My experience spans SQL, Python, Power BI, Excel, and business intelligence, developed through hands-on internship work at Mercedes-Benz Thailand where I delivered tools that shifted budget reporting from reactive to proactive.</p>
+        <p class="about-text">Beyond traditional data skills, I work daily with AI tools as a core part of my workflow — using them to validate queries, automate analysis, generate reports, and accelerate everything I do. I think of AI not as a shortcut but as a genuine multiplier for data work.</p>
+        <p class="about-text">I am trilingual in English, Thai, and Burmese, comfortable working across multicultural teams, and ready to contribute from day one in the right environment.</p>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="panel" id="panel-skills">
+
+        <div class="tetris-board">
+          <div class="tpiece" style="background:#0070cc;grid-column:span 2;">
+            <div class="tpiece-name">SQL</div>
+            <div class="tpiece-tags">Queries · CTEs · JOINs · Aggregation</div>
+          </div>
+          <div class="tpiece" style="background:#007700;grid-column:span 2;">
+            <div class="tpiece-name">PYTHON</div>
+            <div class="tpiece-tags">pandas · Wrangling · Automation</div>
+          </div>
+          <div class="tpiece" style="background:#cc2200;grid-column:span 2;">
+            <div class="tpiece-name">POWER BI / TABLEAU</div>
+            <div class="tpiece-tags">Dashboards · DAX · Data viz</div>
+          </div>
+          <div class="tpiece" style="background:#007755;grid-column:span 2;">
+            <div class="tpiece-name">EXCEL</div>
+            <div class="tpiece-tags">PivotTables · Formulas · Trackers</div>
+          </div>
+          <div class="tpiece" style="background:#ccaa00;grid-column:span 2;">
+            <div class="tpiece-name">AI WORKFLOW SPECIALIST</div>
+            <div class="tpiece-tags">Claude · ChatGPT · Cursor · Vibe coding · Prompt eng.</div>
+          </div>
+          <div class="tpiece" style="background:#886600;grid-column:span 2;">
+            <div class="tpiece-name">AI DATA WORKFLOWS</div>
+            <div class="tpiece-tags">Text to SQL · Auto reporting · LLM APIs · RAG</div>
+          </div>
+          <div class="tpiece" style="background:#004488;grid-column:span 2;">
+            <div class="tpiece-name">DATA PIPELINE + CLEANING</div>
+            <div class="tpiece-tags">Databricks · ETL · Anomaly detection</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="panel" id="panel-projects">
+        <a class="proj-card" href="https://github.com/zen-smh/data-analytics-portfolio/tree/main/project-1-retail-reconciliation" target="_blank">
+          <div class="pnum">01</div>
+          <div class="ptitle">RETAIL REVENUE RECONCILIATION</div>
+          <div class="pstat">$170,995 gap found</div>
+          <div class="pdesc">Reconciled two conflicting revenue reports against raw POS data. Traced a $170,995 discrepancy to a mid-month store rename and an early export. Delivered a waterfall visualisation and stakeholder-ready summary with process fix recommendations.</div>
+          <div class="ptags"><span class="ptag">EXCEL</span><span class="ptag">PIVOT TABLES</span><span class="ptag">ROOT CAUSE</span><span class="ptag">RECONCILIATION</span></div>
+        </a>
+        <a class="proj-card" href="https://github.com/zen-smh/data-analytics-portfolio/tree/main/project-2-churn-analysis" target="_blank">
+          <div class="pnum">02</div>
+          <div class="ptitle">CUSTOMER CHURN ANALYSIS</div>
+          <div class="pstat">3x churn increase found</div>
+          <div class="pdesc">Analysed 2,200 customers across 3 tables for a telco Head of Growth. Found churn had tripled in 12 months, concentrated in one plan and one region. Support contact volume identified as a strong early warning signal using CTEs, JOINs, and GROUP BY aggregation.</div>
+          <div class="ptags"><span class="ptag">SQL</span><span class="ptag">CTEs</span><span class="ptag">JOINS</span><span class="ptag">CHURN ANALYSIS</span></div>
+        </a>
+        <div style="border:2px dashed var(--win-border);padding:18px 16px;text-align:center;margin-top:4px;">
+          <div style="font-family:'Press Start 2P',monospace;font-size:9px;color:var(--ps-mid);letter-spacing:1px;margin-bottom:8px;animation:bl 1.2s step-end infinite;">▌ MORE PROJECTS LOADING...</div>
+          <div style="font-size:14px;color:var(--ps-mid);">New projects in progress. Check back soon.</div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="panel" id="panel-experience">
+        <div class="exp-card">
+          <div class="etitle">INFRASTRUCTURE MGMT AND OPS INTERN</div>
+          <div class="eco">Mercedes-Benz Thailand</div>
+          <div class="edate">AUG 2024 – JAN 2025</div>
+          <ul class="elist">
+            <li>Built interactive Excel tracker consolidating PRs, POs and invoices — shifted IT budget variance reporting from reactive month-end to proactive early detection</li>
+            <li>Produced monthly purchase requisition and purchase order reports for management review and financial planning</li>
+            <li>Gathered and refined business requirements with stakeholders, translating operational needs into clear IT solution specifications</li>
+            <li>Used AI tools daily to validate SQL queries and accelerate data processing tasks, improving accuracy and output speed</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <div class="etitle">B.SC. COMPUTER SCIENCE — DATA ENGINEERING</div>
+          <div class="eco">Assumption University, Thailand</div>
+          <div class="edate">2021 – 2025</div>
+          <ul class="elist">
+            <li>Built an online bus ticketing platform managing the full project lifecycle from requirements through to deployment</li>
+            <li>Developed an e-commerce platform for Sunmi, a POS device provider, optimising the online sales flow with a focus on usability and data-driven design</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="panel" id="panel-contact">
+        <div class="contact-list">
+          <a class="crow" href="mailto:smh.zantury1827@gmail.com"><span class="cico">✉️</span><div><div class="clabel">EMAIL</div><div class="cval">smh.zantury1827@gmail.com</div></div></a>
+          <a class="crow" href="https://github.com/zen-smh/data-analytics-portfolio" target="_blank"><span class="cico">💾</span><div><div class="clabel">GITHUB</div><div class="cval">zen-smh/data-analytics-portfolio</div></div></a>
+          <div class="crow"><span class="cico">📍</span><div><div class="clabel">LOCATION</div><div class="cval">Bangkok, Thailand → New Zealand</div></div></div>
+          <div class="crow"><span class="cico">🌏</span><div><div class="clabel">LANGUAGES</div><div class="cval">English · Thai · Burmese</div></div></div>
+          <div class="crow"><span class="cico">🛂</span><div><div class="clabel">VISA STATUS</div><div class="cval">Requires Sponsorship — ANZSCO Skill Level 1</div></div></div>
+          <div class="crow"><span class="cico">📞</span><div><div class="clabel">PHONE</div><div class="cval">+66-5116-7758 TH</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="window statusbar">
+    <span class="stxt">ORACLE SQL CERT · GOOGLE PM CERT</span>
+    <span class="sping">● OPEN TO WORK — NZ</span>
+  </div>
+
+</div>
+<script>
+const titles={about:'ABOUT.TXT',skills:'SKILLS.DAT',projects:'PROJECTS.DIR',experience:'EXPERIENCE.LOG',contact:'CONTACT.INF'};
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('ctitle').textContent=titles[id];
+  document.querySelector('.content-body').scrollTop=0;
+}
+
+
+</script>
+</body>
+</html>
